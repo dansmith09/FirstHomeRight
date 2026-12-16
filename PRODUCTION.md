@@ -1,0 +1,20 @@
+# FirstHomeRight launch checklist
+
+Use test accounts and synthetic financial data until the following checks have passed. Record who reviewed each item and when. This checklist is a starting point for review, not a compliance assessment.
+
+## Before collecting real buyer data
+
+- [ ] Start with a clean production database. Keep the preview database and test credentials off the host. Run the existing admin setup command against the production DATA_DIR and store the generated password in a password manager.
+- [ ] Add email verification, expiring single-use password reset links, session revocation, and multi-factor authentication for administrators and professionals. Test recovery for the sole administrator. Confirm password resets end old sessions.
+- [ ] Have an Australian compliance specialist review calculator assumptions and disclosures, personalised prompts, professional referrals, fees and conflicts. Ask whether the [ASIC generic calculator relief](https://www.asic.gov.au/about-asic/news-centre/news-items/asic-updates-relief-instrument-for-generic-financial-calculators) applies to each feature. Document the review and who can approve changes.
+- [ ] Validate examples independently, including prior contributions, couples with one eligible buyer, high incomes and low remaining contribution room. Reconcile against [ATO release examples](https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/about-fhss-release-amounts). Keep material assumptions easy to find beside estimates.
+- [ ] Replace the fixed 2026–27 start year and dated rate snapshot with reviewed, effective-dated settings. Store actual financial years with saved scenarios and badges so July rollover cannot silently change historical records. Test 30 June and 1 July in Sydney time. Assign an owner for rate, scheme, tax and HELP updates.
+- [ ] Publish a privacy notice and collection disclosures. Explain the professional directory, optional referral sharing, separate contact requests and what revocation changes. Record consent version and time, including withdrawal. Set retention periods and provide access, correction and deletion workflows. Confirm applicable obligations with a privacy specialist using [OAIC guidance](https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-11-app-11-security-of-personal-information).
+- [ ] Document checks for identity, registration, authorisation, business contacts and booking links for each professional. Set periodic rechecks. Test that removing approval ends access and invalidates old referral links.
+
+## Before opening public traffic
+
+- [ ] Put the loopback server behind a trusted HTTPS reverse proxy. Set HTTPS=1, preserve Host and confirm Secure cookies. Configure limits at the proxy and per account. The current in-memory limit uses the socket address, which may be shared by all users behind a proxy.
+- [ ] Use a private persistent volume for SQLite and restrict file access. Set up encrypted backups using a SQLite-consistent method. Restore one into a separate test environment and verify buyers, permissions and plans. Agree recovery time and maximum data loss. See [Australian Cyber Security Centre guidance](https://www.cyber.gov.au/sites/default/files/2023-08/PROTECT%20-%20Essential%20Eight%20Assessment%20Process%20Guide%20%28August%202023%29.pdf).
+- [ ] Monitor availability, errors, login abuse and backup failures. Log privileged changes without passwords, referral codes, financial details or request bodies. Set a response contact, a breach response process and a tested deployment rollback.
+- [ ] Run node test.cjs in isolation, then smoke-test staging on iPhone Safari and Android Chrome. Check keyboard and screen-reader navigation, small text and zoom, interruption during saving and stale data across tabs. In two separate browsers, confirm a private referral adds a team member without showing a client, opt-in exposes only the disclosed fields, and revocation removes access on refresh.

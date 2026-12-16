@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 320">
+<defs>
+<g id="fir"><rect x="-5" y="-38" width="10" height="38" fill="#563d40"/>
+<path fill="#155664" d="M0-138L-26-79H-14L-37-45H-21L-46-13H46L20-45H36L15-79H26Z"/>
+<path fill="#2f8079" d="M0-138L-26-79H-14L-37-45H-21L-46-13H0Z"/>
+<path fill="#9accbf" d="M-15-104L0-138 14-106 3-112-2-107-6-113Z"/></g>
+<g id="stone"><path fill="#486475" d="M-39 0l15-21 42-6L39 0Z"/><path fill="#92a8b2" d="M-39 0l15-21 42-6-16 16Z"/></g>
+<g id="flowers" fill="#ffe19c"><circle r="4"/><circle cx="10" cy="-9" r="3"/><circle cx="15" cy="5" r="3"/></g>
+</defs>
+<use href="#fir" transform="translate(146 281) scale(1.04)"/><use href="#fir" transform="translate(550 265) scale(1.13)"/>
+<path fill="#378276" d="M0 260Q152 241 300 320H0ZM427 320Q534 240 620 260V320Z"/>
+<use href="#fir" transform="translate(604 314) scale(1.57)"/><use href="#fir" transform="translate(495 292) scale(.63)"/><use href="#fir" transform="translate(192 300) scale(.58)"/>
+<use href="#stone" transform="translate(528 309) scale(1.2)"/><use href="#stone" transform="translate(468 318) scale(.68)"/>
+<use href="#stone" transform="translate(124 301) scale(1.47)"/>
+<use href="#flowers" x="190" y="310"/><use href="#flowers" x="242" y="295"/><use href="#flowers" x="554" y="271"/><use href="#flowers" x="579" y="311"/>
+<path stroke="#508c76" stroke-width="4" stroke-linecap="round" d="M257 265h17m-6 11h14m148 1h11m-17 9h6"/>
+</svg>

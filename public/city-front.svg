@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 320">
+<defs>
+ <g id="lamp"><path d="M0 0v-105q0-22 23-22" stroke="#243859" fill="none" stroke-width="6"/><path fill="#243859" d="M-7 0l3-35h8L7 0ZM12-121q8-21 24 0Z"/><circle cx="24" cy="-120" r="16" fill="#ffe09f" opacity=".28"/><path fill="#ffe7ae" d="M16-121a8 8 0 0 0 16 0Z"/></g>
+ <g id="pot"><path fill="#297479" d="M7 0Q-1-33 22-20Q15-51 39-30Q60-57 62-26Q90-40 80-12Q104-19 88 0Z"/><path fill="#5ca397" d="M10 0q22-27 31-9 18-33 27 2 15-12 19 7Z"/><path fill="#9b675e" d="M0-3h95l-6 20H5Z"/><path fill="#e39372" d="M0-4h95v6H0Z"/></g>
+</defs>
+<use href="#lamp" transform="translate(156 273) scale(.87)"/><use href="#lamp" transform="translate(560 275) scale(-1 1)"/>
+<use href="#pot" transform="translate(181 256) scale(.87)"/><use href="#pot" transform="translate(445 257) scale(.85)"/>
+<path fill="#fff5e6" d="M260 286h16l-14 34h-20ZM289 286h16l-6 34h-20ZM318 286h16v34h-20ZM347 286h16l6 34h-20ZM376 286h16l14 34h-20Z"/>
+<use href="#pot" transform="translate(48 309) scale(1.45)"/><use href="#pot" transform="translate(510 309) scale(1.45)"/>
+</svg>

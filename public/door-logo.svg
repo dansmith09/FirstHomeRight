@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 358 72" role="img" aria-label="FirstHomeRight">
+ <g transform="translate(0,4)"><path fill="#087766" d="M6 60V30a26 26 0 0 1 52 0v30H44V30a12 12 0 0 0-24 0v30Z"/>
+<path fill="#14ab8c" d="M25 30q0-5 6-7l9-3v43l-15-4Z"/>
+<circle cx="35" cy="43" r="2.5" fill="#fff"/></g>
+ <text x="76" y="50" font-family="-apple-system, BlinkMacSystemFont, Arial, sans-serif" letter-spacing="-0.7" font-size="37" font-weight="700" fill="#103d39">FirstHome<tspan fill="#087766">Right</tspan></text></svg>

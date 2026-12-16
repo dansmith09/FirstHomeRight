@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 320">
+<defs>
+ <linearGradient id="air" x2="0" y2="1"><stop stop-color="#b6d6fb"/><stop offset="1" stop-color="#ffe7ce"/></linearGradient>
+ <g id="forest"><path fill="#537e8d" d="M0 0V-36l7 17 9-38 13 39 8-25 9 24 11-49 13 51 10-16 4 16 13-33 9 50Z"/></g>
+</defs>
+<path fill="url(#air)" d="M0 0H620V178H0Z"/>
+<path fill="#fffaf0" d="M66 65Q87 51 107 55 126 25 160 54Q196 55 210 65ZM347 42q10-9 34-10 25-25 49 0 35 2 46 10Z"/>
+<path fill="#a3bada" d="M0 155L92 69l54 46L268 24l85 92 93-61 111 44 63-32v165H0Z"/>
+<path fill="white" d="M202 74l66-50 41 45-34-13-8 10-12-16Z"/>
+<path fill="#6d8ebc" d="M0 211L171 44l80 90 54-26 57 49 139-130 119 127v90H0Z"/>
+<path fill="#456996" d="M171 44l-30 125 76-45 27 19ZM501 27l-21 94 47-8 93 69v-28Z"/>
+<path fill="#f8fcff" d="M95 118l76-74 52 59-40-18-9 17-15-28-24 35 1-11ZM425 98l76-71 68 72-48-25-6 17-15-36-21 32-4-13Z"/>
+<path fill="#789aa7" d="M0 130Q91 135 222 194T620 105V245H0Z"/>
+<use href="#forest" transform="translate(65 219)"/><use href="#forest" transform="translate(151 207)"/><use href="#forest" transform="translate(468 204)"/><use href="#forest" transform="translate(552 194)"/>
+<path fill="#427778" d="M0 227Q112 170 280 210T620 159V260H0Z"/>
+<path fill="#9fc3af" d="M0 209Q104 217 230 230T620 215V320H0Z"/>
+<path fill="#75a691" d="M0 272Q204 207 620 246V320H0Z"/>
+<path fill="#467a72" d="M157 259l70-30 286 2 56 27Z"/>
+<path fill="#e1cead" d="M302 320q-44-31 60-65h38q-90 35 26 65Z"/>
+</svg>

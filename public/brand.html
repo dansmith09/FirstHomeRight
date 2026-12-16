@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FirstHomeRight · Logo options</title>
+<link rel="icon" href="check-favicon.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif;color:#132e52;background:#f3f6fb}
+main{max-width:920px;margin:auto;padding:32px 28px}
+h1{font-size:28px;letter-spacing:-1px;margin:0 0 4px}p{color:#536986;margin:0 0 24px}
+section{display:grid;grid-template-columns:1fr 180px 124px;gap:26px;align-items:center;padding:25px 28px;background:white;border:1px solid #dae2ef;border-radius:18px;margin:14px 0}
+h2{font-size:13px;letter-spacing:1.1px;font-weight:650;text-transform:uppercase;color:#516584;margin:0 0 10px}
+.logo{width:min(340px,100%);display:block}
+.tab{height:40px;display:flex;align-items:center;gap:9px;font-size:13px;border-radius:12px 12px 0 0;background:#eef2f8;padding:0 12px;border-bottom:2px solid #cbd6e7}
+.tab:after{content:'×';margin-left:auto;font-size:16px;color:#71839b}
+a{color:#245bf4;font-size:13px;text-decoration:none}
+a:hover{text-decoration:underline}
+button{color:#245bf4;font-weight:600;background:white;border:1px solid #c8d7ee;border-radius:10px;padding:10px;cursor:pointer;width:100%}
+button[aria-pressed=true]{color:white;background:#245bf4;border-color:#245bf4}
+small{display:flex;gap:10px;margin-top:10px;justify-content:center}
+@media(max-width:710px){main{padding:22px 15px}section{grid-template-columns:1fr 115px;padding:18px;gap:16px}.lockup{grid-column:1/-1}.tab{gap:6px;padding:0 7px;font-size:12px}.tab:after{display:none}}
+</style>
+</head>
+<body><main><h1>FirstHomeRight</h1><p>Select a design to preview its favicon in this tab. The app uses Home Check (A).</p>
+<div id="options"></div></main>
+<script src="brand.js"></script></body></html>

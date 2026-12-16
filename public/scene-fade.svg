@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 320">
+ <defs>
+  <linearGradient id="left"><stop stop-opacity="0"/><stop offset=".2" stop-opacity=".63"/><stop offset=".32"/></linearGradient>
+  <linearGradient id="top" x2="0" y2="1"><stop stop-color="white" stop-opacity="0"/><stop offset=".13" stop-color="white"/></linearGradient>
+  <mask id="wash"><rect width="620" height="320" fill="url(#top)"/></mask>
+ </defs>
+ <rect width="620" height="320" fill="url(#left)" mask="url(#wash)"/>
+</svg>

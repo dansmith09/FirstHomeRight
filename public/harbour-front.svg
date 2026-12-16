@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 320">
+<defs>
+<radialGradient id="light"><stop stop-color="#ffda7a" stop-opacity=".7"/><stop offset="1" stop-color="#ff9586" stop-opacity="0"/></radialGradient>
+<g id="post"><rect x="-6" y="-62" width="12" height="62" rx="3" fill="#222f57"/><circle cy="-68" r="37" fill="url(#light)"/><rect x="-6" y="-76" width="12" height="18" rx="3" fill="#ffdf88"/><path fill="#273461" d="M-11-76L0-84 11-76Z"/></g>
+</defs>
+<path stroke="#e4b590" stroke-width="4" fill="none" d="M22 229q54 62 108-9 56 57 102 4M455 227q43 51 101-5 39 55 91 8"/>
+<use href="#post" x="130" y="269"/><use href="#post" transform="translate(232 271) scale(.84)"/>
+<use href="#post" x="556" y="271"/><use href="#post" transform="translate(455 270) scale(.81)"/>
+<path fill="#22375d" d="M0 295Q24 254 73 269Q102 226 138 276Q175 251 194 294Q237 274 260 320H0ZM441 320Q467 269 499 284Q508 240 547 263Q579 207 620 268V320Z"/>
+<path fill="#595786" d="M62 320q57-37 104-17 50-14 70 17ZM478 320q30-33 72-22 30-47 70-13v35Z"/>
+<g fill="#ffb492"><circle cx="97" cy="285" r="5"/><circle cx="109" cy="295" r="3"/><circle cx="169" cy="279" r="3"/><circle cx="536" cy="280" r="5"/><circle cx="521" cy="289" r="3"/></g>
+</svg>
