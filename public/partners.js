@@ -78,7 +78,7 @@ function metrics(entries){
 function deskHeader(){
  const admin=user.role==='admin'
  document.body.classList.remove('onboarding')
- $('header').innerHTML=`<div class="wrap row">${brandButton('account')}<span class="tag">${admin?'Administrator':'Professional'}</span>${btn('logout','Sign out','outline')}</div>`
+ $('header').innerHTML=`<div class="wrap row">${brandButton('account')}<span class="tag">${admin?'Administrator':'Professional'}</span>${signOutButton()}</div>`
  main.innerHTML=`<div class="desk">${admin?adminDesk():professionalDesk()}</div>`
 }
 function adminDesk(){

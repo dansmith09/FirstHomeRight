@@ -68,9 +68,9 @@ function home(){
  ${!user&&example?btn('buyer','Create my personalised plan '+icon('ArrowRight'),'outline wide'):''}
  ${!user&&!example?btn('login','Sign in to save this plan','outline wide'):''}`
 }
-function comparison(detail){
- const years=detail?plan.purchaseYears:1
- const result=plannedForecast({...plan,purchaseYears:years})
+function comparison(){
+ const years=plan.purchaseYears
+ const result=plannedForecast(plan)
  const {people,total,saved,gross,releaseTax,benefit}=result
  const net=total-saved,release=gross-releaseTax
  if(!total)return `<h3>Check your circumstances</h3><p>${people.every(x=>x.reason==='Eligibility needs review')?'We’ve paused this estimate. Ask an adviser about individual eligibility.':'Check your contribution amounts, income and remaining FHSS limits.'}</p>`
@@ -78,8 +78,8 @@ function comparison(detail){
  <p>${money(total)} in voluntary concessional contributions over ${years} financial year${years===1?'':'s'}. Release requested in FY ${fy(years-1)}.</p>
  ${[['Regular savings',net,''],['With FHSS',release,'green']].map(([t,n,c])=>`<div class="bar"><div class="row"><span>${t}</span><b>${money(n)}</b></div><div class="track"><i class="${c}" style="width:${n/Math.max(release,net)*100}%"></i></div></div>`).join('')}
  ${plan.couple?people.map((x,i)=>x.total?line((i?'Partner':'You')+' · net benefit',x.benefit):`<p>${i?'Partner':'You'} · excluded from estimate</p>`).join(''):''}
- ${detail?`<div class="paybox">${people[0].rows.map((_,i)=>line(fy(i)+' contributions',people.reduce((sum,x)=>sum+x.rows[i].amount,0))).join('')}</div>
- <p>Saving the same amount from take-home pay gives ${money(net)}. FHSS leaves ${money(gross)} after contributions tax, less ${money(releaseTax)} estimated release tax. Excludes deemed earnings.</p>`:''}`
+ <div class="paybox">${people[0].rows.map((_,i)=>line(fy(i)+' contributions',people.reduce((sum,x)=>sum+x.rows[i].amount,0))).join('')}</div>
+ <p>Saving the same amount from take-home pay gives ${money(net)}. FHSS leaves ${money(gross)} after contributions tax, less ${money(releaseTax)} estimated release tax. Excludes deemed earnings.</p>`
 }
 const field=(k,t,min,max)=>`<label>${t}<input type="number" inputmode="numeric" required name="${k}" value="${plan[k]}" min="${min}" max="${max}"></label>`
 function addSavings(){
@@ -149,7 +149,7 @@ function calculator(){
  ${btn('fhssInfo','Model contributions and release tax '+icon('ChevronRight',16),'text')}
  <p>You can use salary sacrifice or make personal super contributions and claim a tax deduction. Confirm deduction requirements with your fund.</p>
  ${plan.couple?'<h3>Your details</h3>':''}${buyerFields('')}${plan.couple?'<hr><h3>Partner’s details</h3>'+buyerFields('2'):''}
- ${submit('Calculate benefit')}</form></section><section id="result"><h2>Estimated comparison</h2>${comparison(true)}
+ ${submit('Calculate benefit')}</form></section><section id="result"><h2>Estimated comparison</h2>${comparison()}
  ${btn('fhssInfo','Explore contributions and release tax','text')}${btn('calc','Compare government schemes','outline wide')}<hr><h3>Before contributing</h3><p>Check your eligibility, contribution room and timing with a financial adviser. Super access is restricted.</p>${btn('adviser','Find a financial adviser '+icon('ArrowRight'),'primary wide')}</section></div>`
 }
 function about(){show('How the estimates work',`${contextHelp('deposit')}${contextHelp('fhss')}<h3>Deposit timeline</h3><p>Home price × deposit percentage plus buying costs, less cash savings and other available funds. Months are rounded up at a constant monthly saving rate. This excludes interest, price changes and any future FHSS benefit. A broker prompt appears within six months or at 90% saved. This is a planning guide only.</p>
@@ -193,10 +193,13 @@ function auth(mode){
  ${submit(login?'Sign in':pro?'Submit for review':'Create account')}</form>
  <div class="links">${login?btn('buyer','Create buyer account','text')+btn('pro','Apply as a professional','quiet'):btn('login','Already registered? Sign in','text')}</div>`)
 }
+function signOutButton(){
+ return `<button type="button" data-do="logout" class="signOut" aria-label="Sign out" title="Sign out">${icon('LogOut',21)}</button>`
+}
 function account(){
  if(!user)return home()
  const body=`<section><h2>${esc(user.name)}</h2><p>${user.plan?'Your plan is saved. Updates save automatically.':'Edit the example to save your own plan.'}</p>${btn('home','View plan')}${btn('begin','Update household details','text back')}</section>${journeyCard()}${sharingPanel()}`
- return title('Account',btn('logout','Sign out','outline'))+'<p>'+esc(user.email)+'</p>'+body
+ return title('Account',signOutButton())+'<p>'+esc(user.email)+'</p>'+body
 }
 async function save(next,destination=page,confirmPosition=false){
  const first=next.onboarded&&!plan.onboarded

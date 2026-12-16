@@ -36,7 +36,7 @@ function fhssForecast(plan,years=4,custom=null){
  const sum=k=>people.reduce((v,p)=>v+p[k],0)
  return {people,total:sum('total'),saved:sum('saved'),releaseTax:sum('releaseTax'),gross:sum('gross'),benefit:Math.round(sum('benefit'))}
 }
-if(typeof module!=='undefined')module.exports={fhssForecast}
+if(typeof module!=='undefined')module.exports={fhssForecast,forecastRange}
 const capGuide='https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/concessional-contributions-cap'
 function capNotice(groups){
  const notes=[]
@@ -55,10 +55,20 @@ function capNotice(groups){
  ${groups.some(g=>g.some(r=>r.shortfall))?`<p>Carry-forward may help if your total super balance was below $500,000 on the previous 30 June and you have unused cap amounts from the past five financial years. A financial adviser can check your ATO records, expiry dates and eligibility for each year.</p>${link(capGuide,'ATO carry-forward rules')}`:''}
  ${btn('adviser','Speak to an advisor '+icon('ArrowRight',16),'text')}</div>`
 }
+function forecastRange(p){
+ const scenarios=contributionSchedules.map((_,i)=>fhssForecast(p,i+1))
+ const benefits=scenarios.map(s=>s.benefit)
+ return {scenarios,min:Math.min(...benefits),max:Math.max(...benefits),available:scenarios.some(s=>s.total>0)}
+}
+function rangeTitle({min,max,available}){
+ if(!available)return 'Check your details'
+ return min===max?money(min):money(min)+' – '+money(max)
+}
 function rangeTile(){
- const low=fhssForecast(plan,1),high=fhssForecast(plan,4)
+ const range=forecastRange(plan)
+ const low=range.scenarios[0],high=range.scenarios.at(-1)
  const max=plan.couple?100000:50000
- const title=high.total?money(low.benefit)+' – '+money(high.benefit):'Check your details'
+ const title=rangeTitle(range)
  const label=plan.calcSet?'Estimated net tax benefit':'Example net tax benefit'
  return `<div class="rangeTitle">${title}</div><small>${label} · ${plan.couple?'combined':'one buyer'}</small>
  ${[low,high].map((v,i)=>`<div class="bar"><div class="row"><span>${i?'Four years':'This financial year'}</span><b>${money(v.total)} contributed</b></div><div class="track"><i class="${i?'green':''}" style="width:${100*v.total/max}%"></i></div></div>`).join('')}

@@ -504,3 +504,13 @@ dialog.scenePicker{width:min(510px,95%);padding-inline:18px}
  .planActions{margin-bottom:18px}
  .planActions button{min-width:0;flex:1;padding:8px 4px;min-height:42px;font-size:14px}
 }
+
+.signOut{flex:none;width:44px;height:44px;border-radius:13px;background:#ffeded;color:#b34049}
+.signOut:hover,.signOut:focus-visible{background:#ffdbde;color:#9e303c}
+.snapshotGoal{margin:10px 0 0;font-size:16px}
+.snapshotYear{display:grid;grid-template-columns:54px 1fr 72px;gap:10px;align-items:center;font-size:14px;margin:10px 0}
+.snapshotYear b{text-align:right;font-variant-numeric:tabular-nums}
+.snapshotYear .track{margin:0;background:#eaf1f6;height:9px}
+.snapshotYear i{background:#14ac87}
+.snapshotYear+small{margin:16px 0 6px}
+.summary .rangeTitle{font-size:clamp(23px,6.6vw,34px);margin-top:10px}

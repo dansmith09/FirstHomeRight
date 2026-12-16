@@ -64,14 +64,25 @@ async function advance(f){
  await save(next,'reveal');scrollTo(0,0)
 }
 function peopleEstimates(p){return (p.couple?['','2']:['']).map(s=>estimate(individual(p,s)))}
+function snapshotBenefit(){
+ const range=forecastRange(plan)
+ if(!range.available)return '<p>We couldn’t estimate a benefit from new contributions. Check your eligibility, income and remaining FHSS limits.</p>'
+ return `<div class="rangeTitle">${rangeTitle(range)}</div>
+ <small>Estimated net tax benefit${plan.couple?' for both buyers combined':''}</small>
+ <p>Your potential benefit depends on when you plan to buy and how many financial years you contribute before requesting a release.</p>
+ ${range.scenarios.map(({benefit},i)=>`<div class="snapshotYear"><span>${i+1} year${i?'s':''}</span><div class="track"><i style="width:${100*Math.max(0,benefit)/Math.max(1,range.max)}%"></i></div><b>${money(benefit)}</b></div>`).join('')}
+ <small>These examples assume up to $15,000 per buyer each year and $50,000 in total per buyer. They assume eligibility and enough contribution room. Your savings budget may support less.</small>`
+}
 function reveal(){
  const {goal,gap}=estimate(plan)
  return `<section class="summary"><h1>Your first home snapshot</h1>
  <p>${money(plan.income+plan.income2)} annual household income · ${money(funds(plan))} available${plan.gift?' including '+money(plan.gift)+' in other funds':''}</p>
- <div class="track"><i style="width:${Math.min(100,funds(plan)*100/goal)}%"></i></div><b>${gap?money(gap)+' to go':'Deposit goal reached'} · ${money(goal)} target</b><hr>
- <h2>One year with FHSS</h2>${comparison(false)}
- <p>This example starts with 12% employer super and up to $15,000 in voluntary concessional contributions per buyer. Where the general cap falls short, we show the full scenario even if it exceeds the budget. Otherwise, the initial estimate scales to savings. Review your actual contributions and eligibility with an adviser.</p>
- ${btn('calc','Check government assistance','text')}
+ <div class="track"><i style="width:${Math.min(100,funds(plan)*100/goal)}%"></i></div>
+ <p class="snapshotGoal">${gap?`<strong>${money(gap)} to go</strong> of your ${money(goal)} deposit and costs target`:`You’ve reached your <strong>${money(goal)}</strong> deposit and costs target`}</p><hr>
+ <h2>First Home Super Saver (FHSS) ${hintButton('fhss')}</h2>
+ ${snapshotBenefit()}
+ ${btn('fhssInfo','Explore release years and tax '+icon('ChevronRight',16),'text')}
+ ${btn('calc','Check government assistance','outline wide')}
  <div class="callout"><h2>${icon('Calculator')}How much could you borrow?</h2><p>Add rent and living costs for an optional borrowing estimate.</p>${btn('budget','Break down my budget','primary wide')}</div>
  ${btn('home','View my plan '+icon('ArrowRight'),'text back')}</section>`
 }
